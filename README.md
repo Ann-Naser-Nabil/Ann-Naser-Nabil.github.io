@@ -1,125 +1,104 @@
-# Academic Homepage Template
+# Ann Naser Nabil — Academic Homepage
 
-This project is an academic homepage template built with Next.js, Tailwind CSS, and ShadcnUI. The design is minimalistic and modern, providing a clean and professional look for academic portfolios. It supports deployment to Zeabur and can directly parse `.bib` files to display publications.
+Personal academic homepage for **Ann Naser Nabil**, an independent AI and NLP researcher based in Dhaka, Bangladesh.
 
-![screemshot](public/screenshot.jpg)
+The site presents my research on low-resource Bangla NLP, multilingual language models, synthetic data generation, LLM evaluation, and computational social science. It also highlights my publications, professional experience, and selected AI products.
 
-## Features
+## Website
 
-- **Minimalistic Design**: Clean and modern interface to showcase academic work.
-- **Markdown Support**: Write website content using markdown files.
-- **Dark Mode**: Supports dark mode for a comfortable viewing experience.
-- **Responsive Design**: Fully responsive and mobile-friendly.
-- **Bib File Parsing**: Directly parse and display publications from `.bib` files.
+Deployed with GitHub Pages:
 
-## Customization
+**https://annnaser.github.io/home/**
 
-### Structure
+## Research Areas
 
-Your data is divided into three parts:
+- Low-resource NLP
+- Multilingual language models
+- Synthetic data generation
+- LLM evaluation
+- Information retrieval
+- Computational social science
+- AI systems for Global South contexts
 
-- `public` folder: Stores your images and CV files.
-- `data` folder: Stores your MDX files and `.bib` files.
-- `data/website.config.js`: Contains your personal information and social media links.
+## Selected Products
 
-### MDX
+- **SocialFlow** — Agentic social media automation platform
+- **AutoMLBench** — Automated machine-learning model benchmarking library
+- **TidyFlow** — Lightweight data preprocessing toolbox
+- **FireViz** — Fast and simple data visualization library
 
-We use `.mdx` files to write content, which is an extension of markdown files. You can use markdown syntax to write your content.
+## Technology
 
-### News frontmatter
+- Next.js 15
+- React 19
+- TypeScript
+- Tailwind CSS
+- MDX
+- BibTeX
+- GitHub Actions
+- GitHub Pages
 
-MDX files in the `data/news` directory need to include frontmatter at the top in the following format:
+## Local Development
 
-```
----
-
-title: "news title"
-
-date: "2023-01-01"
-
----
-```
-
-### Project frontmatter
-
-MDX files in the `data/projects` directory need to include frontmatter at the top in the following format:
-
-```
----
-
-title: "FibeRobo"
-
-description: "Fabricating 4D Fiber Interfaces by Continuous Drawing of Temperature Tunable Liquid Crystal Elastomers"
-
-date: "2023-01-01"
-
-image: "/project1.jpg"
-
----
-```
-
-The image can be stored in the `public` folder.
-
-## Bib Files
-
-Place your .bib file in the `data/publications` directory. The application will automatically parse the file and display your publications. Make sure to name the `.bib` file as `Publications.bib` or `SelectedPublications.bib` for correct parsing.
-
-And if your paper is awarded, you can add`award={Best Paper Award}` or `award={Hornorable Mention}`to your bibtex.
-
-## Development
-
-### Prerequisites
-
-- Node.js (version 14.x or higher)
-- pnpm
-
-### Installation
-
-1. **Clone the repository**
-
-   ```bash
-   git clone https://github.com/anxndsgn/academic-homepage-template.git
-   cd academic-homepage-template
-   ```
-
-2. **Install dependencies**
-
-   Using pnpm:
-
-   ```bash
-   pnpm i
-   ```
-
-### Development
-
-To start the development server, run:
+Install dependencies:
 
 ```bash
-pnpm run dev
+pnpm install
 ```
 
-Open http://localhost:3000 in your browser to see the result.
+Start the development server:
+
+```bash
+pnpm dev
+```
+
+Open `http://localhost:3000`.
+
+## Build
+
+Build the site locally:
+
+```bash
+pnpm build
+```
+
+Build the static GitHub Pages version with the `/home` base path:
+
+```bash
+pnpm build:pages
+```
+
+The static export is generated in `out/`.
 
 ## Deployment
 
-- Sign in to Zeabur and create a new project.
-- Fork this repo.
-- Deploy the project using Git service.
-  For more detailed instructions, refer to the [Zeabur documentation](https://zeabur.com/docs/deploy/github).
+The workflow at `.github/workflows/deploy-pages.yml`:
 
-[![Deployed on Zeabur](https://zeabur.com/deployed-on-zeabur-dark.svg)](https://zeabur.com?referralCode=anxndsgn&utm_source=anxndsgn&utm_campaign=oss)
+- Validates pull requests targeting `main`
+- Builds the static site on pushes to `main`
+- Deploys the exported site to GitHub Pages
 
-## Contributing
+In the GitHub repository settings, configure **Pages → Source** to use **GitHub Actions**.
 
-Contributions are welcome! Please open an issue or submit a pull request.
+## Content Structure
 
-## License
+```text
+app/                    Pages and routes
+components/             Reusable interface components
+data/home/              Homepage biography
+data/news/              Research and professional updates
+data/projects/          Product and project details
+data/publications/      BibTeX publication records
+data/profile.ts         Experience, education, research, and skills
+data/website.config.ts  Identity, links, navigation, and site metadata
+public/                 Profile image, CV, and public assets
+```
 
-This project is licensed under the MIT License. See the LICENSE file for details.
+## Contact
 
-## Acknowledgements
-
-- Next.js
-- Tailwind CSS
-- ShadcnUI
-- Zeabur
+- Email: [ann.n.nabil@gmail.com](mailto:ann.n.nabil@gmail.com)
+- GitHub: [Nabil0x](https://github.com/Nabil0x)
+- LinkedIn: [Ann Naser Nabil](https://linkedin.com/in/ann-naser-nabil)
+- X: [@ann_naser](https://x.com/ann_naser)
+- Google Scholar: [Profile](https://scholar.google.com/citations?user=QtwobpUAAAAJ)
+- ORCID: [0009-0006-3561-045X](https://orcid.org/0009-0006-3561-045X)

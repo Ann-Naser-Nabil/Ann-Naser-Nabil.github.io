@@ -31,34 +31,37 @@ export interface HomepageSection {
 
 export type FontStyle = "sans" | "serif" | "mono";
 
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
 export const personalInfo: PersonalInfo = {
-  name: "Hiroshi Ishii",
-  profilePicture: "/profile.jpg", //optional
-  role: "Professor",
-  university: "MIT Media Lab",
-  universityWebsite: "https://www.zju.edu.cn/",
+  name: "Ann Naser Nabil",
+  profilePicture: `${basePath}/profile.jpg`, //optional
+  role: "Independent Researcher & AI/NLP Practitioner",
+  university: "Jahangirnagar University",
+  universityWebsite: "https://juniv.edu/",
   socialMedia: [
-    { name: "Email", url: "https://linkedin.com" },
-    { name: "Twitter", url: "https://twitter.com/anxndsgn" },
+    { name: "Email", url: "mailto:ann.n.nabil@gmail.com" },
+    { name: "GitHub", url: "https://github.com/Nabil0x" },
+    { name: "LinkedIn", url: "https://linkedin.com/in/ann-naser-nabil" },
+    { name: "Twitter", url: "https://x.com/ann_naser" },
     {
-      name: "GitHub",
-      url: "https://github.com/anxndsgn/academic-homepage-template",
+      name: "Google Scholar",
+      url: "https://scholar.google.com/citations?user=QtwobpUAAAAJ",
     },
-    { name: "LinkedIn", url: "https://linkedin.com" },
-    { name: "ORCID", url: "https://orcid" },
-    { name: "Google Scholar", url: "https://scholar.google.com" },
+    { name: "ORCID", url: "https://orcid.org/0009-0006-3561-045X" },
   ],
 };
 
 export const websiteInfo: WebsiteInfo = {
   title: personalInfo.name,
-  description: "HCI researcher",
+  description:
+    "Independent researcher and AI/NLP practitioner working on low-resource Bangla NLP, multilingual language models, synthetic data, and LLM evaluation.",
 };
 
 export const navigations: NavigationItem[] = [
-  { name: "Projects", route: "/projects" },
+  { name: "Experience", route: "/experience" },
   { name: "Publications", route: "/publications" },
-  { name: "News", route: "/news" },
+  { name: "Updates", route: "/news" },
   { name: "CV", route: "/cv/cv.pdf" },
 ];
 
@@ -66,7 +69,7 @@ export const homepageSection: HomepageSection = {
   AboutSection: true,
   NewsSection: true,
   SelectedPublicationsSection: true,
-  // ProjectSection: true,
+  ProjectSection: true,
 };
 
 export const fontStyle: FontStyle = "sans"; // "sans" | "serif" | "mono"

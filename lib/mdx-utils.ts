@@ -87,5 +87,9 @@ export function getMDXData(dir: string): MDXDataItem[] {
  * @returns {string} 格式化后的日期字符串
  */
 export function formatDate(date: string): string {
+  if (/^\d{4}$/.test(date)) {
+    return date;
+  }
+
   return format(parseISO(date), 'MMMM dd, yyyy');
 }

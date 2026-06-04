@@ -6,7 +6,7 @@ interface ProjectCardProps {
   title: string;
   description: string;
   date: string;
-  img: string;
+  img?: string;
   slug: string;
   id?: string;
 }
@@ -19,25 +19,33 @@ export default function ProjectCard({
   slug,
 }: ProjectCardProps) {
   return (
-    <Link href={`projects/${slug}`} className="">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-2 border-neutral-200 dark:border-neutral-700 border w-full md:h-52 rounded-xl bg-white dark:bg-neutral-800 hover:shadow-xs overflow-hidden">
-        <div className="p-6 flex flex-col justify-between ">
-          <div className="flex flex-col gap-2 mb-4">
-            <h2 className="text-xl font-semibold">{title}</h2>
-            <p className="text-neutral-600 dark:text-neutral-300 font-light line-clamp-3 min-h-[72px]">
+    <Link href={`/projects/${slug}`} className="">
+      <article
+        className={`grid h-full grid-cols-1 gap-2 overflow-hidden rounded-xl border border-neutral-200 bg-white transition-colors hover:border-neutral-400 dark:border-neutral-700 dark:bg-neutral-800 dark:hover:border-neutral-500 ${
+          img ? 'md:grid-cols-2' : ''
+        }`}
+      >
+        <div className="flex flex-col justify-between p-5">
+          <div className="flex flex-col gap-2">
+            <h3 className="font-semibold">{title}</h3>
+            <p className="line-clamp-3 text-sm leading-6 text-neutral-600 dark:text-neutral-300">
               {description}
             </p>
           </div>
-          <p className="text-neutral-600 dark:text-neutral-300">{date}</p>
+          <p className="mt-4 text-xs font-medium uppercase tracking-wider text-neutral-500">
+            {date}
+          </p>
         </div>
-        <Image
-          src={img}
-          width={200}
-          height={200}
-          alt="project image"
-          className="w-full h-full object-cover row-start-1 md:row-auto md:col-start-2 md:col-end-3"
-        />
-      </div>
+        {img && (
+          <Image
+            src={img}
+            width={200}
+            height={200}
+            alt={`${title} project image`}
+            className="w-full h-full object-cover row-start-1 md:row-auto md:col-start-2 md:col-end-3"
+          />
+        )}
+      </article>
     </Link>
   );
 }

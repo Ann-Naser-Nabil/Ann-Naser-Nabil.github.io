@@ -47,15 +47,15 @@ export default function Publications({ bibtex }: PublicationsProps) {
   const parsed = bibtexParse.toJSON(bibtex) as ParsedBibtex[];
 
   return (
-    <ol className='flex flex-col gap-4'>
+    <ol className='divide-y divide-neutral-200 rounded-xl border border-neutral-200 bg-white px-5 dark:divide-neutral-700 dark:border-neutral-700 dark:bg-neutral-800'>
       {parsed.map((item) => {
         const processedAuthors = authorProcess(
           item.entryTags.author || '',
           personalInfo.name
         );
         return (
-          <li key={item.entryTags.title} className=' list-decimal'>
-            <h2 className='text-base font-medium dark:text-neutral-50'>
+          <li key={item.entryTags.title} className='py-5'>
+            <h3 className='font-medium leading-6 dark:text-neutral-50'>
               {item.entryTags.url ? (
                 <a href={item.entryTags.url} className='underline'>
                   {item.entryTags.title?.replace(/{|}/g, '')}
@@ -63,12 +63,12 @@ export default function Publications({ bibtex }: PublicationsProps) {
               ) : (
                 item.entryTags.title?.replace(/{|}/g, '')
               )}
-            </h2>
+            </h3>
 
-            <div className=' font-light text-neutral-600 dark:text-neutral-300'>
+            <div className='mt-1 text-sm text-neutral-500 dark:text-neutral-400'>
               {<CustomMDX source={processedAuthors} />}
 
-              <span className=' mr-2 italic font-normal'>
+              <span className='mr-2 italic'>
                 {item.entryTags.journal?.replace(/{|}/g, '') ||
                   item.entryTags.booktitle?.replace(/{|}/g, '')}
               </span>

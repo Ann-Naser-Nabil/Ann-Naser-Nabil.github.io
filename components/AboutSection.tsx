@@ -13,20 +13,25 @@ import { Button } from './ui/button';
 
 export default function AboutSection() {
   return (
-    <section className='flex flex-col gap-8'>
-      <div className='flex flex-col gap-8 md:flex-row md:justify-between'>
+    <section className='flex flex-col gap-6 border-b border-neutral-200 pb-10 dark:border-neutral-700'>
+      <div className='flex flex-col gap-8 md:flex-row md:items-start md:justify-between'>
         {personalInfo.profilePicture && (
           <Image
             src={personalInfo.profilePicture}
             alt='profile image'
-            width={120}
-            height={120}
-            className='md:hidden sm:block object-cover aspect-square'
+            width={144}
+            height={144}
+            className='aspect-square rounded-2xl object-cover md:hidden'
           />
         )}
-        <div className='flex flex-col gap-3'>
-          <h1 className='text-4xl font-semibold'>{personalInfo.name}</h1>
-          <h2 className='text-xl font-medium'>
+        <div className='flex max-w-2xl flex-col gap-3'>
+          <p className='text-sm font-medium uppercase tracking-widest text-neutral-500'>
+            Dhaka, Bangladesh
+          </p>
+          <h1 className='text-4xl font-semibold tracking-tight md:text-5xl'>
+            {personalInfo.name}
+          </h1>
+          <h2 className='text-lg text-neutral-600 dark:text-neutral-300'>
             {personalInfo.role}{' '}
             <a
               href={personalInfo.universityWebsite}
@@ -35,11 +40,16 @@ export default function AboutSection() {
               @{personalInfo.university}
             </a>
           </h2>
-          <div className='flex gap-3 text-neutral-600 hover:text-neutral-900'>
+          <div className='flex flex-wrap gap-2 pt-1 text-neutral-600'>
             {personalInfo.socialMedia.map((social) => {
               return (
                 <Button asChild variant='outline' key={social.name} size={'sm'}>
-                  <Link href={social.url} target='_blank'>
+                  <Link
+                    href={social.url}
+                    target='_blank'
+                    title={social.name}
+                    aria-label={social.name}
+                  >
                     {social.name === 'Email' ? (
                       <RiMailLine size={16} />
                     ) : social.name === 'GitHub' ? (
@@ -71,13 +81,13 @@ export default function AboutSection() {
           <Image
             src={personalInfo.profilePicture}
             alt='profile image'
-            width={120}
-            height={120}
-            className='hidden md:block object-cover aspect-square'
+            width={144}
+            height={144}
+            className='hidden aspect-square rounded-2xl object-cover md:block'
           />
         )}
       </div>
-      <article className='flex flex-col gap-2 text-pretty'>
+      <article className='prose max-w-2xl text-pretty'>
         <AboutMd />
       </article>
     </section>

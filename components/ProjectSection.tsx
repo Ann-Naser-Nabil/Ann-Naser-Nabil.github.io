@@ -2,13 +2,19 @@ import React from "react";
 import ProjectCard from "./ProjectCard";
 import { formatDate, getProjects } from "@/app/projects/utils";
 
-export default function ProjectSection() {
+interface ProjectSectionProps {
+  limit?: number;
+}
+
+export default function ProjectSection({ limit }: ProjectSectionProps) {
   const projects = getProjects().sort((a, b) => {
     return new Date(b.metadata.date || '').getTime() - new Date(a.metadata.date || '').getTime();
   });
+  const visibleProjects = limit ? projects.slice(0, limit) : projects;
+
   return (
-    <section className="grid gap-5 transition-all h-auto">
-      {projects.map((project) => (
+    <div className="grid gap-3 md:grid-cols-2">
+      {visibleProjects.map((project) => (
         <ProjectCard
           key={project.slug}
           title={project.metadata.title || ''}
@@ -18,6 +24,6 @@ export default function ProjectSection() {
           slug={project.slug}
         />
       ))}
-    </section>
+    </div>
   );
 }

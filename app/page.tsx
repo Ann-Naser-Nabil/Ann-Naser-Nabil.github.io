@@ -1,24 +1,31 @@
 import AboutSection from '@/components/AboutSection';
 import LatestNewsSection from '@/components/LatestNewsSection';
 import ProjectSection from '@/components/ProjectSection';
+import ResearchFocusSection from '@/components/ResearchFocusSection';
+import SectionHeader from '@/components/SectionHeader';
 import SelectedPublicationsSection from '@/components/SelectedPublicationsSection';
-import bibtex from '@/data/publications/Publications.bib';
+import bibtex from '@/data/publications/SelectedPublications.bib';
 import { homepageSection } from '@/data/website.config';
 
 export default function Page() {
   return (
-    <main className='md:w-[40rem] m-auto px-8 mt-32 flex flex-col gap-10 mb-20'>
+    <main className='mx-auto mb-20 mt-32 flex w-full max-w-4xl flex-col gap-14 px-6 md:px-8'>
       {homepageSection.AboutSection && <AboutSection />}
-      {homepageSection.NewsSection && <LatestNewsSection />}
+      <ResearchFocusSection />
       {homepageSection.SelectedPublicationsSection && (
         <SelectedPublicationsSection bibtex={bibtex} />
       )}
       {homepageSection.ProjectSection && (
-        <div className='flex flex-col gap-3'>
-          <h1 className='text-2xl font-semibold'>Projects</h1>
-          <ProjectSection />
-        </div>
+        <section className='flex flex-col gap-5'>
+          <SectionHeader
+            title='Selected Products'
+            description='Applied AI systems and open-source tools.'
+            href='/projects'
+          />
+          <ProjectSection limit={4} />
+        </section>
       )}
+      {homepageSection.NewsSection && <LatestNewsSection />}
     </main>
   );
 }

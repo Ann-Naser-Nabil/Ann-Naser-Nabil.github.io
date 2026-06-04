@@ -1,6 +1,6 @@
 import React from "react";
 import Publications from "./Publications";
-import Link from "next/link";
+import SectionHeader from "./SectionHeader";
 
 interface SelectedPublicationsSectionProps {
   bibtex: string;
@@ -8,13 +8,12 @@ interface SelectedPublicationsSectionProps {
 
 export default function SelectedPublicationsSection({ bibtex }: SelectedPublicationsSectionProps) {
   return (
-    <section className="flex flex-col gap-3">
-      <div className="flex justify-between">
-        <h1 className="text-2xl font-semibold">Selected Publications</h1>
-        <Link href="/publications" className="text-neutral-500 hover:underline">
-          View all
-        </Link>
-      </div>
+    <section className="flex flex-col gap-5">
+      <SectionHeader
+        title="Selected Research"
+        description="Conference work and current working papers."
+        href="/publications"
+      />
       <Publications bibtex={bibtex} />
     </section>
   );
