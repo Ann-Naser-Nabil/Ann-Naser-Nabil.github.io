@@ -8,7 +8,7 @@ The site presents my research on low-resource Bangla NLP, multilingual language 
 
 Deployed with GitHub Pages:
 
-**https://annnaser.github.io/home/**
+**AnnNaser-Nabil.github.io**
 
 ## Research Areas
 
