@@ -28,6 +28,19 @@ export const researchFocus = [
 
 export const researchExperience = [
   {
+    title: 'Research Operation Lead',
+    organization: 'ResearchDen',
+    period: '2025–Present',
+    description: 'Bangla NLP research with the ResearchDen team.',
+  },
+  {
+    title: 'Lead Researcher',
+    organization: 'LILA Lab',
+    period: '2026–Present',
+    description:
+      'A collaborative platform for building shared AI infrastructure for low-resource languages.',
+  },
+  {
     title: 'Independent Researcher, Low-Resource NLP Systems',
     period: '2025–Present',
     description:
@@ -37,22 +50,28 @@ export const researchExperience = [
 
 export const professionalExperience = [
   {
-    title: 'Systems Architect',
+    title: 'Lead Technical Architect',
     organization: 'Doshomik IELTS',
     period: '2026–Present',
     description:
-      'Designing AI-powered learning infrastructure, adaptive feedback, LLM-assisted evaluation, and assessment automation.',
+      'Built the first version end to end, from architecture through launch; the MVP has launched. Now setting its technical direction, including the AI learning infrastructure behind it: adaptive feedback, LLM-assisted evaluation, and assessment automation.',
   },
   {
-    title: 'Operations Automation Specialist',
-    period: '2024–Present',
+    title: 'AI Engineer',
+    organization: 'B2G Soft',
+    period: 'Present',
+  },
+  {
+    title: 'Automation Operation Specialist',
+    organization: 'Khub Soja',
+    period: 'Oct 2024–2026',
     description:
-      'Building automation pipelines for task management, reporting, data handling, and user communication with FastAPI, n8n, webhooks, and external APIs.',
+      'Built automation pipelines for task management, reporting, data handling, and user communication with FastAPI, n8n, webhooks, and external APIs.',
   },
   {
     title: 'Data Science Intern',
-    organization: 'Somikoron AI',
-    period: '2023–2024',
+    organization: 'Somikoron AI · Remote (NY, USA)',
+    period: 'Jan–Jul 2024',
     description:
       'Contributed to NLP-based news recommendation systems, large-scale data extraction, model testing, and production pipeline improvements.',
   },

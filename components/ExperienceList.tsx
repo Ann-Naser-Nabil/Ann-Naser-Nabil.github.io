@@ -2,7 +2,7 @@ interface ExperienceItem {
   title: string;
   organization?: string;
   period: string;
-  description: string;
+  description?: string;
 }
 
 interface ExperienceListProps {
@@ -22,9 +22,11 @@ export default function ExperienceList({ items }: ExperienceListProps) {
             {item.organization && (
               <p className='mt-1 text-[.94rem] text-ink-3'>{item.organization}</p>
             )}
-            <p className='mt-2 max-w-2xl text-[.94rem] leading-6 text-ink-2'>
-              {item.description}
-            </p>
+            {item.description && (
+              <p className='mt-2 max-w-2xl text-[.94rem] leading-6 text-ink-2'>
+                {item.description}
+              </p>
+            )}
           </div>
           <p className='t-date md:order-none -order-1'>{item.period}</p>
         </article>
