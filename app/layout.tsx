@@ -31,6 +31,17 @@ export default function RootLayout({
         >
           <Header />
           {children}
+          <footer className='mx-auto max-w-3xl px-6 pb-10 pt-6 text-sm text-neutral-500'>
+            <p className='mb-2 font-medium'>My other sites</p>
+            <nav aria-label='My other sites' className='flex flex-wrap gap-x-4 gap-y-1'>
+              <a href='https://glyphsmith.dev/' rel='me' className='hover:underline'>glyphsmith.dev</a>
+              <a href='https://ann.iam.bd/' rel='me' className='hover:underline'>ann.iam.bd</a>
+              <a href='https://nabil.iam.bd/' rel='me' className='hover:underline'>nabil.iam.bd</a>
+              <a href='https://nabil.ami.bd/' rel='me' className='hover:underline'>nabil.ami.bd</a>
+              <a href='https://nabil.dev.bd/' rel='me' className='hover:underline'>nabil.dev.bd</a>
+              <a href='https://ubermensch.is-a.dev/' rel='me' className='hover:underline'>ubermensch.is-a.dev</a>
+            </nav>
+          </footer>
         </ThemeProvider>
       </body>
     </html>
