@@ -67,7 +67,7 @@ type RoundedImageProps = Pick<React.ImgHTMLAttributes<HTMLImageElement>, 'classN
 
 function RoundedImage(props: RoundedImageProps) {
   const { src, alt = '', width, height } = props;
-  return <Image src={src} alt={alt} className="rounded-lg" width={width} height={height} />;
+  return <Image src={src} alt={alt} className="ac-photo !aspect-auto" width={width} height={height} />;
 }
 
 interface CodeProps extends React.HTMLAttributes<HTMLElement> {
@@ -113,7 +113,8 @@ function createHeading(level: number) {
 }
 
 const components = {
-  h1: createHeading(1),
+  // the page title is the only h1; an MDX "# heading" renders one level down
+  h1: createHeading(2),
   h2: createHeading(2),
   h3: createHeading(3),
   h4: createHeading(4),
@@ -126,7 +127,7 @@ const components = {
 
   strong: (props: React.HTMLAttributes<HTMLElement>) => (
     <strong
-      className="font-semibold text-neutral-900 dark:text-neutral-100"
+      className="font-semibold text-ink"
       {...props}
     />
   ),

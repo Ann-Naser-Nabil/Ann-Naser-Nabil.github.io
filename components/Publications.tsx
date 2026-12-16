@@ -1,42 +1,21 @@
 import bibtexParse from 'bibtex-parse-js';
 import Image from 'next/image';
+import { Fragment } from 'react';
 import { personalInfo } from '@/data/website.config';
-import { CustomMDX } from '@/components/mdx';
+import AssayMark, { assayOf, type BibEntry } from './AssayMark';
 
-function authorProcess(authorsStr: string, personalInfoName: string): string {
-  const authors = authorsStr.split('and');
+const clean = (v?: string) => (v || '').replace(/[{}]/g, '').trim();
 
-  const boldedAuthors = authors.map((author) => {
-    author = author.trim().split(', ').reverse().join(' ').trim();
-
-    if (author === personalInfoName) {
-      return `**${personalInfoName}**`;
-    }
-
-    return author;
-  });
-
-  return boldedAuthors.join(', ');
+/** "Nabil, Ann Naser and Doe, Jane" -> ["Ann Naser Nabil", "Jane Doe"] */
+function authorList(authorsStr: string): string[] {
+  return authorsStr
+    .split(/\s+and\s+/)
+    .map((a) => a.trim().split(', ').reverse().join(' ').trim())
+    .filter(Boolean);
 }
 
-interface BibtexEntry {
-  entryKey: string;
-  entryTags: {
-    author?: string;
-    title?: string;
-    url?: string;
-    journal?: string;
-    booktitle?: string;
-    year?: string;
-    award?: string;
-  };
-}
-
-interface ParsedBibtex {
-  entryKey: string;
+interface ParsedBibtex extends BibEntry {
   citationKey: string;
-  entryType: string;
-  entryTags: BibtexEntry['entryTags'];
 }
 
 interface PublicationsProps {
@@ -47,51 +26,67 @@ export default function Publications({ bibtex }: PublicationsProps) {
   const parsed = bibtexParse.toJSON(bibtex) as ParsedBibtex[];
 
   return (
-    <ol className='divide-y divide-neutral-200 rounded-xl border border-neutral-200 bg-white px-5 dark:divide-neutral-700 dark:border-neutral-700 dark:bg-neutral-800'>
+    <ol className='pub ac-plate divide-y divide-rule px-5 md:px-6'>
       {parsed.map((item) => {
-        const processedAuthors = authorProcess(
-          item.entryTags.author || '',
-          personalInfo.name
-        );
+        const tags = item.entryTags;
+        const title = clean(tags.title);
+        const venue = clean(tags.journal) || clean(tags.booktitle);
+        const assay = assayOf(item);
+        const authors = authorList(tags.author || '');
+        const doi = clean(tags.doi);
+        const actions = [
+          tags.pdf && { label: 'PDF', href: clean(tags.pdf) },
+          doi && { label: 'DOI', href: doi.startsWith('http') ? doi : `https://doi.org/${doi}` },
+        ].filter(Boolean) as { label: string; href: string }[];
         return (
-          <li key={item.entryTags.title} className='py-5'>
-            <h3 className='font-medium leading-6 dark:text-neutral-50'>
-              {item.entryTags.url ? (
-                <a href={item.entryTags.url} className='underline'>
-                  {item.entryTags.title?.replace(/{|}/g, '')}
-                </a>
-              ) : (
-                item.entryTags.title?.replace(/{|}/g, '')
-              )}
-            </h3>
-
-            <div className='mt-1 text-sm text-neutral-500 dark:text-neutral-400'>
-              {<CustomMDX source={processedAuthors} />}
-
-              <span className='mr-2 italic'>
-                {item.entryTags.journal?.replace(/{|}/g, '') ||
-                  item.entryTags.booktitle?.replace(/{|}/g, '')}
-              </span>
-              <span className='mr-2'>{item.entryTags.year}</span>
-              {item.entryTags.award &&
-                (item.entryTags.award === 'Honorable Mention' ? (
-                  <Image
-                    src='/honor.jpg'
-                    alt='Honorable Mention'
-                    width={20}
-                    height={20}
-                    className=' h-5 w-5 inline-block mr-2'
-                  />
+          <li key={title} className='pub-row grid grid-cols-[36px_1fr] gap-4 py-6 sm:grid-cols-[44px_1fr] md:gap-5'>
+            <AssayMark assay={assay} />
+            <div className='min-w-0'>
+              <h3 className='text-[1.02rem] font-semibold leading-snug [font-family:var(--gs-display)]'>
+                {tags.url ? (
+                  <a href={clean(tags.url)} className='ac-link'>
+                    {title}
+                  </a>
                 ) : (
-                  <Image
-                    src='/best.jpg'
-                    alt='Honorable Mention'
-                    width={20}
-                    height={20}
-                    className='h-5 w-5 inline-block mr-2'
-                  />
+                  title
+                )}
+              </h3>
+
+              <p className='mt-1 text-[.94rem] leading-6 text-ink-2'>
+                {authors.map((a, i) => (
+                  <Fragment key={a}>
+                    {i > 0 && ', '}
+                    {a === personalInfo.name ? <span className='font-semibold text-ink'>{a}</span> : a}
+                  </Fragment>
                 ))}
-              <span className='font-bold h-5'>{item.entryTags.award}</span>
+              </p>
+
+              <div className='mt-2 flex flex-wrap items-center gap-x-3 gap-y-2 text-[.94rem] text-ink-2'>
+                {venue && <span className='italic'>{venue}</span>}
+                {tags.year && <span className='t-date'>{clean(tags.year)}</span>}
+                <span className={`gs-pill is-${assay.pill.heat}`}>{assay.pill.label}</span>
+                {tags.award && (
+                  <span className='inline-flex items-center gap-2 font-semibold text-ink'>
+                    <Image
+                      src={tags.award === 'Honorable Mention' ? '/honor.jpg' : '/best.jpg'}
+                      alt=''
+                      width={20}
+                      height={20}
+                      className='inline-block h-5 w-5'
+                    />
+                    {tags.award}
+                  </span>
+                )}
+              </div>
+              {actions.length > 0 && (
+                <div className='mt-3 flex flex-wrap gap-2'>
+                  {actions.map((a) => (
+                    <a key={a.label} className='pub-act' href={a.href}>
+                      {a.label}
+                    </a>
+                  ))}
+                </div>
+              )}
             </div>
           </li>
         );

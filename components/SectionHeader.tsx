@@ -16,19 +16,18 @@ export default function SectionHeader({
   return (
     <div className='flex items-end justify-between gap-6'>
       <div>
-        <h2 className='text-2xl font-semibold tracking-tight'>{title}</h2>
+        <h2 className='t-section'>{title}</h2>
         {description && (
-          <p className='mt-1 text-sm text-neutral-500 dark:text-neutral-400'>
-            {description}
-          </p>
+          <p className='mt-2 text-[.94rem] leading-6 text-ink-3'>{description}</p>
         )}
       </div>
       {href && (
         <Link
           href={href}
-          className='shrink-0 text-sm text-neutral-500 hover:text-neutral-900 hover:underline dark:hover:text-neutral-100'
+          className='ac-link inline-flex min-h-11 shrink-0 items-center font-mono text-[.68rem] font-medium uppercase tracking-[.14em]'
         >
           {linkLabel}
+          <span aria-hidden='true' className='ml-2'>→</span>
         </Link>
       )}
     </div>

@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Inter:wght@100..900&family=JetBrains+Mono:wght@100..800&display=swap');
 @import 'tailwindcss';
 
 @plugin 'tailwindcss-animate';
@@ -6,9 +5,11 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme {
-  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
-  --font-serif: 'EB Garamond', ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  /* family type (fonts self-hosted by public/glyphsmith/glyphsmith-family.css) */
+  --font-sans: var(--gs-body);
+  --font-serif: var(--gs-body);
+  --font-mono: var(--gs-mono);
+  --font-display: var(--gs-display);
 
   --animate-accordion-down: accordion-down 0.2s ease-out;
   --animate-accordion-up: accordion-up 0.2s ease-out;
@@ -42,24 +43,221 @@
   }
 }
 
-/*
-  The default border color has changed to `currentColor` in Tailwind CSS v4,
-  so we've added these compatibility styles to make sure everything still
-  looks the same as it did with Tailwind CSS v3.
+/* ---------- the assay office: paper by default, night + gold in dark (docs/family-redesign.md 7.2) ---------- */
+:root {
+  --site-bg: var(--gs-paper);
+  --site-card: var(--gs-paper);
+  --site-card-2: var(--gs-paper-2);
+  --site-ink: var(--gs-ink);
+  --site-ink-2: var(--gs-ink-2);
+  --site-ink-3: var(--gs-ink-3);
+  --site-rule: rgb(20 23 32 / .12);
+  --site-rule-2: rgb(20 23 32 / .22);
+  --site-accent: var(--gs-oxide);
+  --site-accent-line: rgb(122 68 22 / .35);
 
-  If we ever want to remove these styles, we need to add an explicit border
-  color utility to any element that depends on these defaults.
-*/
+  /* shadcn tokens follow the same values so components/ui/* match */
+  --background: var(--site-bg);
+  --foreground: var(--site-ink);
+  --primary: var(--site-accent);
+  --primary-foreground: var(--gs-paper);
+  --muted: var(--site-card-2);
+  --muted-foreground: var(--site-ink-3);
+  --border: var(--site-rule);
+  --ring: var(--site-accent);
+}
+.dark {
+  --site-bg: var(--gs-night);
+  --site-card: var(--gs-night-2);
+  --site-card-2: var(--gs-night-3);
+  --site-ink: var(--gs-ash);
+  --site-ink-2: var(--gs-ash-2);
+  --site-ink-3: var(--gs-steel);
+  --site-rule: rgb(237 231 218 / .1);
+  --site-rule-2: rgb(237 231 218 / .2);
+  --site-accent: var(--gs-gold);
+  --site-accent-line: rgb(226 163 58 / .38);
+  --primary-foreground: var(--gs-night);
+}
+
+@theme inline {
+  --color-page: var(--site-bg);
+  --color-card: var(--site-card);
+  --color-card-2: var(--site-card-2);
+  --color-ink: var(--site-ink);
+  --color-ink-2: var(--site-ink-2);
+  --color-ink-3: var(--site-ink-3);
+  --color-rule: var(--site-rule);
+  --color-rule-2: var(--site-rule-2);
+  --color-accent: var(--site-accent);
+  --color-accent-line: var(--site-accent-line);
+}
+
 @layer base {
   *,
   ::after,
   ::before,
   ::backdrop,
   ::file-selector-button {
-    border-color: var(--color-gray-200, currentColor);
+    border-color: var(--site-rule);
+  }
+  html {
+    background: var(--site-bg);
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  body {
+    background: var(--site-bg);
+    color: var(--site-ink);
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--gs-display);
+    color: var(--site-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--site-accent);
+    outline-offset: 3px;
   }
 }
 
+/* type roles (1.2) */
+.t-page {
+  font: 700 clamp(2.2rem, 1.4rem + 3vw, 3.6rem)/1.05 var(--gs-display);
+  letter-spacing: -.01em;
+}
+.t-section {
+  font: 600 clamp(1.6rem, 1.2rem + 1.4vw, 2.3rem)/1.1 var(--gs-display);
+}
+.t-item {
+  font: 600 1.12rem/1.3 var(--gs-display);
+}
+.t-label {
+  font: 500 .66rem/1.4 var(--gs-mono);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--site-ink-3);
+}
+.t-date {
+  font: 500 .72rem/1.4 var(--gs-mono);
+  letter-spacing: .06em;
+  color: var(--site-ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+/* link: oxide (gold in dark) underline; colour alone never carries the link */
+.ac-link {
+  color: var(--site-ink);
+  text-decoration: underline 1px var(--site-accent-line);
+  text-underline-offset: .22em;
+}
+.ac-link:hover {
+  text-decoration: underline 2px var(--site-accent);
+}
+
+/* cards: the family plate on paper; research focus adds the 2px oxide top rule */
+.ac-plate {
+  background: var(--site-card);
+  box-shadow: inset 0 0 0 1px var(--site-rule);
+  clip-path: polygon(var(--gs-cut) 0, 100% 0, 100% calc(100% - var(--gs-cut)), calc(100% - var(--gs-cut)) 100%, 0 100%, 0 var(--gs-cut));
+}
+a.ac-plate {
+  display: block;
+  transition: background .2s, box-shadow .2s;
+}
+a.ac-plate:hover {
+  background: var(--site-card-2);
+  box-shadow: inset 0 0 0 1px var(--site-accent-line);
+}
+.ac-plate--rule {
+  box-shadow: inset 0 2px 0 var(--site-accent), inset 0 0 0 1px var(--site-rule);
+}
+.ac-tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 10px;
+  font: 500 .66rem/1.3 var(--gs-mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--site-ink-2);
+  box-shadow: inset 0 0 0 1px var(--site-rule-2);
+}
+
+/* the headshot: square, chamfered like the S, no grayscale */
+.ac-photo {
+  clip-path: polygon(var(--gs-cut) 0, 100% 0, 100% calc(100% - var(--gs-cut)), calc(100% - var(--gs-cut)) 100%, 0 100%, 0 var(--gs-cut));
+  object-fit: cover;
+  aspect-ratio: 1;
+}
+
+/* the header lockup's site name */
+.gs-lockup__name {
+  font: 600 1.05rem/1 var(--gs-display);
+  color: var(--site-ink);
+  text-decoration: none;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* handoff and footer share the content column (max-w-4xl, 24px / 32px gutters) */
+[data-gs-site="academic"] { --gs-foot-max: 56rem; }
+[data-gs-site="academic"] .gs-foot__in,
+[data-gs-site="academic"] .gs-chapters { padding-inline: 24px; }
+@media (min-width: 768px) {
+  [data-gs-site="academic"] .gs-foot__in,
+  [data-gs-site="academic"] .gs-chapters { padding-inline: 32px; }
+}
+
+/* on paper the light tempers (straw, ember) vanish as hollow outlines: deepen them toward ink (kit change requested) */
+html:not(.dark) [data-gs-site="academic"] .gs-map__st .gs-heat.is-cold {
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--gs-c) 55%, var(--gs-ink));
+}
+
+/* ---------- assay marks (7.3) ---------- */
+.assay {
+  display: block;
+  flex: none;
+  width: 44px;
+  height: 44px;
+}
+.assay__field { fill: var(--site-accent); fill-opacity: .07; stroke: var(--site-accent); stroke-width: 2.2; }
+
+.assay__sunk { fill: none; stroke: rgb(255 255 255 / .55); stroke-width: 1; }
+.dark .assay__sunk { stroke: rgb(237 231 218 / .12); }
+.assay__code { fill: var(--site-accent); font: 700 13px/1 var(--gs-display); letter-spacing: .02em; text-anchor: middle; dominant-baseline: central; }
+.assay.is-cold .assay__field { fill: none; stroke: var(--site-ink-3); stroke-width: 1.6; stroke-dasharray: none; }
+.assay.is-cold .assay__code { fill: var(--site-ink-3); }
+.assay__code.assay__shade { fill: rgb(20 23 32 / .16); }
+.dark .assay__code.assay__shade { fill: rgb(0 0 0 / .6); }
+.assay-key .assay__field { stroke-width: 5; fill-opacity: .12; }
+.assay-key .is-cold .assay__field { fill: none; stroke: var(--site-ink-3); }
+.assay-key { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0; padding: 0; list-style: none; }
+.assay-key li { display: inline-flex; align-items: center; gap: 8px; }
+.assay-key svg { width: 14px; height: 14px; }
+.pub-act {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 10px;
+  font: 500 .62rem/1 var(--gs-mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--site-accent);
+  text-decoration: none;
+  box-shadow: inset 0 0 0 1px var(--site-accent-line);
+}
+.pub-act:hover { background: var(--site-accent); color: var(--gs-accent-ink); }
+@media (max-width: 620px) {
+  .assay { width: 36px; height: 36px; }
+}
+
+/* ---------- MDX prose ---------- */
 .prose .anchor {
   @apply absolute invisible no-underline;
 
@@ -75,7 +273,12 @@
 }
 
 .prose a {
-  @apply underline transition-all decoration-neutral-400 dark:decoration-neutral-600 underline-offset-2 decoration-[0.1em];
+  color: var(--site-ink);
+  text-decoration: underline 1px var(--site-accent-line);
+  text-underline-offset: .22em;
+}
+.prose a:hover {
+  text-decoration: underline 2px var(--site-accent);
 }
 
 .prose *:hover > .anchor {
@@ -83,11 +286,14 @@
 }
 
 .prose pre {
-  @apply bg-neutral-50 dark:bg-neutral-900 rounded-lg overflow-x-auto border border-neutral-200 dark:border-neutral-900 py-2 px-3 text-sm;
+  @apply overflow-x-auto py-2 px-3 text-sm;
+  background: var(--site-card-2);
+  box-shadow: inset 0 0 0 1px var(--site-rule);
 }
 
 .prose code {
-  @apply px-1 py-0.5 rounded-lg;
+  @apply px-1 py-0.5;
+  font-family: var(--gs-mono);
 }
 
 .prose pre code {
@@ -105,32 +311,45 @@
   @apply m-0;
 }
 
+.prose p,
+.prose li {
+  color: var(--site-ink-2);
+  line-height: 1.7;
+}
 .prose p {
-  @apply my-4 text-neutral-600 dark:text-neutral-200;
+  @apply my-4;
 }
 
 .prose h1 {
-  @apply text-3xl font-semibold tracking-tight mt-6 mb-2;
+  font: 700 1.6rem/1.2 var(--gs-display);
+  @apply mt-6 mb-2;
 }
 
 .prose h2 {
-  @apply text-xl font-medium tracking-tight mt-6 mb-2;
+  font: 600 1.3rem/1.25 var(--gs-display);
+  @apply mt-8 mb-2;
 }
 
 .prose h3 {
-  @apply text-xl font-medium tracking-tight mt-6 mb-2;
+  font: 600 1.12rem/1.3 var(--gs-display);
+  @apply mt-6 mb-2;
 }
 
 .prose h4 {
-  @apply text-lg font-medium tracking-tight mt-6 mb-2;
+  font: 600 1rem/1.3 var(--gs-display);
+  @apply mt-6 mb-2;
 }
 
 .prose strong {
-  @apply font-medium;
+  @apply font-semibold;
+  color: var(--site-ink);
 }
 
 .prose ul {
   @apply list-disc pl-6;
+}
+.prose ul li::marker {
+  color: var(--site-accent);
 }
 
 .prose ol {
@@ -169,4 +388,46 @@ table {
 
 .title {
   text-wrap: balance;
+}
+
+/* ---------- reduced motion (7.6): nothing animates, not even hover colour ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- print: paper tokens, no chrome, URLs after publication links ---------- */
+@media print {
+  html.dark,
+  html.dark body,
+  html.dark [data-gs-site="academic"] {
+    --site-bg: #fff;
+    --site-card: #fff;
+    --site-card-2: var(--gs-paper-2);
+    --site-ink: var(--gs-ink);
+    --site-ink-2: var(--gs-ink-2);
+    --site-ink-3: var(--gs-ink-3);
+    --site-rule: rgb(20 23 32 / .2);
+    --site-rule-2: rgb(20 23 32 / .3);
+    --site-accent: var(--gs-oxide);
+    --site-accent-line: rgb(122 68 22 / .35);
+    --gs-accent: var(--gs-oxide);
+    --gs-fg: var(--gs-ink);
+    --gs-fg-2: var(--gs-ink-2);
+    --gs-fg-3: var(--gs-ink-3);
+    --gs-foot-bg: #fff;
+    --gs-line: rgb(20 23 32 / .2);
+    --gs-s-mark: #B07A1E;
+  }
+  html, body { background: #fff !important; }
+  :root { --site-bg: #fff; --site-card: #fff; }
+  .site-header, .no-print, .gs-chapters, .gs-map, .gs-legend { display: none !important; }
+  main { margin-top: 0 !important; }
+  .gs-foot { border-top: 1px solid rgb(20 23 32 / .2); }
+  .ac-plate, .gs-plate { clip-path: none; break-inside: avoid; }
+  .pub a[href^="http"]::after { content: " <" attr(href) ">"; font: 400 .72rem var(--gs-mono); color: var(--gs-ink-3); }
+  .pub-row { break-inside: avoid; }
 }

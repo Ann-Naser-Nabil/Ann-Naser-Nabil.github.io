@@ -8,7 +8,7 @@ interface SelectedPublicationsSectionProps {
 
 export default function SelectedPublicationsSection({ bibtex }: SelectedPublicationsSectionProps) {
   return (
-    <section className="flex flex-col gap-5">
+    <section className="flex flex-col gap-6">
       <SectionHeader
         title="Selected Research"
         description="Conference work and current working papers."

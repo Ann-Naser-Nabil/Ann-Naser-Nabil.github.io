@@ -11,6 +11,8 @@ import {
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { useTheme } from 'next-themes';
+import Glyph from './Glyph';
+import { ChapterMark } from './Family';
 
 export default function Header() {
   const [menuIsOpen, setMenuIsOpen] = useState(false);
@@ -22,72 +24,79 @@ export default function Header() {
     setMounted(true);
   }, []);
 
-  if (!mounted) {
-    return null;
-  }
-
   const nav = navigations.map((navigation) => (
     <Button asChild variant='ghost' key={navigation.name}>
-      <Link href={navigation.route} className=' font-normal'>
+      <Link href={navigation.route} className='font-normal'>
         {navigation.name}
       </Link>
     </Button>
   ));
 
   return (
-    <div
-      className={`flex flex-col fixed top-0 w-full bg-neutral-50/80 dark:bg-neutral-800/30 backdrop-blur-lg content-start `}
-    >
-      <nav className='mx-auto flex h-auto w-full max-w-4xl justify-between px-4 py-4 text-lg'>
-        <Button asChild variant='ghost'>
-          <Link href={'/'} className='font-semibold'>
+    <header className='site-header fixed top-0 z-20 flex w-full flex-col border-b border-rule bg-page'>
+      <nav
+        aria-label='Main'
+        className='mx-auto flex h-16 w-full max-w-4xl items-center justify-between gap-4 px-6 md:px-8'
+      >
+        <div className='gs-lockup'>
+          <a
+            className='gs-lockup__s'
+            href='https://glyphsmith.dev/'
+            rel='me'
+            aria-label='Glyphsmith: the hub and the last chapter'
+          >
+            <Glyph />
+          </a>
+          <Link className='gs-lockup__name' href='/'>
             {personalInfo.name}
           </Link>
-        </Button>
-        <div className='flex'>
-          <div className='md:block hidden text-neutral-600 '>
-            {nav}
-          </div>
+          <ChapterMark />
+        </div>
+        <div className='flex items-center'>
+          <div className='hidden md:flex'>{nav}</div>
 
           <Button
             variant='ghost'
             size='icon'
             className='md:hidden'
+            aria-label={menuIsOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={menuIsOpen}
             onClick={() => {
               setMenuIsOpen(!menuIsOpen);
             }}
           >
             {menuIsOpen ? (
-              <RiCloseLine className='w-5 h-5' />
+              <RiCloseLine className='h-5 w-5' />
             ) : (
-              <RiMenuLine className='w-5 h-5' />
+              <RiMenuLine className='h-5 w-5' />
             )}
           </Button>
 
           <Button
             variant='ghost'
             size='icon'
+            aria-label='Toggle dark mode'
             onClick={() =>
-              theme === 'light' ? setTheme('dark') : setTheme('light')
+              theme === 'dark' ? setTheme('light') : setTheme('dark')
             }
           >
-            {theme === 'light' ? (
-              <RiSunLine className='w-5 h-5' />
+            {mounted && theme === 'dark' ? (
+              <RiMoonLine className='h-5 w-5' />
             ) : (
-              <RiMoonLine className='w-5 h-5' />
+              <RiSunLine className='h-5 w-5' />
             )}
           </Button>
         </div>
       </nav>
 
       <div
-        className={`h-lvh flex flex-col w-3/4 m-auto mt-8 gap-4 md:hidden ${
-          menuIsOpen ? 'block' : ' hidden'
+        className={`m-auto mt-4 h-lvh w-3/4 flex-col gap-2 md:hidden ${
+          menuIsOpen ? 'flex' : 'hidden'
         }`}
         onClick={() => setMenuIsOpen(false)}
       >
         {nav}
       </div>
-    </div>
+    </header>
   );
 }

@@ -13,7 +13,7 @@ export default function ProjectSection({ limit }: ProjectSectionProps) {
   const visibleProjects = limit ? projects.slice(0, limit) : projects;
 
   return (
-    <div className="grid gap-3 md:grid-cols-2">
+    <div className="grid gap-4 md:grid-cols-2">
       {visibleProjects.map((project) => (
         <ProjectCard
           key={project.slug}

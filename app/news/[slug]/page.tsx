@@ -33,10 +33,11 @@ export default async function Page(props: PageProps) {
   }
 
   return (
-    <main className="md:w-[40rem] w-full m-auto px-8 mt-32 flex flex-col gap-10 mb-20">
-      <div className="flex gap-4 items-center">
+    <main className="m-auto mb-24 mt-32 flex w-full flex-col gap-8 px-6 md:w-[42rem] md:px-8">
+      <div className="flex flex-col items-start gap-6">
         <BackButton />
-        <h1 className="text-3xl font-semibold">{project.metadata.title}</h1>
+        <h1 className="t-page !text-[clamp(1.9rem,1.3rem+1.6vw,2.5rem)] title">{project.metadata.title}</h1>
+        {project.metadata.date && <p className="t-date -mt-3">{project.metadata.date}</p>}
       </div>
       <article className="prose text-pretty">
         <CustomMDX source={project.content} />

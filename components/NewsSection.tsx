@@ -9,23 +9,17 @@ export default function NewsSection() {
 
   return (
     <section>
-      <ul className="divide-y divide-neutral-200 rounded-xl border border-neutral-200 bg-white px-5 dark:divide-neutral-700 dark:border-neutral-700 dark:bg-neutral-800">
-        {newsItems.map((item, index) => (
+      <ul className="ac-plate divide-y divide-rule px-5 md:px-6">
+        {newsItems.map((item) => (
           <li key={item.slug}>
             <Link
               href={`/news/${item.slug}`}
-              className={`grid gap-1 md:grid-cols-[1fr_auto] md:gap-6 ${
-                index === 0
-                  ? "pb-4 pt-5"
-                : index === newsItems.length - 1
-                  ? "pb-5 pt-4"
-                  : "py-4"
-              }`}
+              className="group grid gap-1 py-4 md:grid-cols-[1fr_auto] md:items-baseline md:gap-6"
             >
-              <p className="text-sm font-medium hover:underline">{item.metadata.title}</p>
-              <p className="text-sm text-neutral-500">
-                {formatDate(item.metadata.date || '')}
+              <p className="text-[.97rem] font-medium leading-6 text-ink underline decoration-transparent underline-offset-[.22em] group-hover:decoration-accent">
+                {item.metadata.title}
               </p>
+              <p className="t-date">{formatDate(item.metadata.date || '')}</p>
             </Link>
           </li>
         ))}
