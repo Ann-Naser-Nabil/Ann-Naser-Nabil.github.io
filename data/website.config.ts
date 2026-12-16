@@ -36,14 +36,14 @@ const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 export const personalInfo: PersonalInfo = {
   name: "Ann Naser Nabil",
   profilePicture: `${basePath}/profile.jpg`, //optional
-  role: "Independent Researcher & AI/NLP Practitioner",
+  role: "Researcher and AI systems builder",
   university: "Jahangirnagar University",
   universityWebsite: "https://juniv.edu/",
   socialMedia: [
     { name: "Email", url: "mailto:ann.n.nabil@gmail.com" },
     { name: "GitHub", url: "https://github.com/Nabil0x" },
     { name: "LinkedIn", url: "https://linkedin.com/in/ann-naser-nabil" },
-    { name: "Twitter", url: "https://x.com/ann_naser" },
+    { name: "X", url: "https://x.com/ann_naser" },
     {
       name: "Google Scholar",
       url: "https://scholar.google.com/citations?user=QtwobpUAAAAJ",
@@ -56,7 +56,7 @@ export const personalInfo: PersonalInfo = {
 export const websiteInfo: WebsiteInfo = {
   title: personalInfo.name,
   description:
-    "Independent researcher and AI/NLP practitioner working on low-resource Bangla NLP, multilingual language models, synthetic data, and LLM evaluation.",
+    "Researcher and AI systems builder in Dhaka working on narrative economics, computational social science, Bangla NLP and AI systems.",
 };
 
 export const navigations: NavigationItem[] = [

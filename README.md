@@ -1,6 +1,6 @@
 # Ann Naser Nabil — Academic Homepage
 
-Personal academic homepage for **Ann Naser Nabil**, an independent AI and NLP researcher based in Dhaka, Bangladesh.
+Personal academic homepage for **Ann Naser Nabil**, a researcher and AI systems builder based in Dhaka, Bangladesh.
 
 The site presents my research on low-resource Bangla NLP, multilingual language models, synthetic data generation, LLM evaluation, and computational social science. It also highlights my publications, professional experience, and selected AI products.
 
@@ -8,7 +8,7 @@ The site presents my research on low-resource Bangla NLP, multilingual language 
 
 Deployed with GitHub Pages:
 
-**AnnNaser-Nabil.github.io**
+**[ann-naser-nabil.github.io](https://ann-naser-nabil.github.io/)**
 
 ## Research Areas
 

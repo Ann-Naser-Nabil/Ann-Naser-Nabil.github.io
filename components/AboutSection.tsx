@@ -54,7 +54,7 @@ export default function AboutSection() {
                       <RiMailLine size={16} />
                     ) : social.name === 'GitHub' ? (
                       <RiGithubFill size={16} />
-                    ) : social.name === 'Twitter' ? (
+                    ) : social.name === 'X' ? (
                       <RiTwitterXLine size={16} />
                     ) : social.name === 'Google Scholar' ? (
                       <RiGoogleFill size={16} />
