@@ -48,6 +48,7 @@ export default function AboutSection() {
                     href={social.url}
                     target='_blank'
                     title={social.name}
+                    rel={social.name === 'Glyphsmith' ? 'me' : undefined}
                     aria-label={social.name}
                   >
                     {social.name === 'Email' ? (
@@ -58,6 +59,10 @@ export default function AboutSection() {
                       <RiTwitterXLine size={16} />
                     ) : social.name === 'Google Scholar' ? (
                       <RiGoogleFill size={16} />
+                    ) : social.name === 'Glyphsmith' ? (
+                      <svg viewBox='-42 0 210 210' fill='currentColor' width='16' height='16' aria-hidden='true'>
+                        <path d='M0 63L84 147L63 168L42 147L42 115.5L36.75 110.25L0 147L63 210L126 147L42 63L63 42L84 63L84 94.5L89.25 99.75L126 63L63 0Z' />
+                      </svg>
                     ) : social.name === 'ORCID' ? (
                       <svg
                         viewBox='0 0 24 24'

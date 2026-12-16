@@ -49,6 +49,7 @@ export const personalInfo: PersonalInfo = {
       url: "https://scholar.google.com/citations?user=QtwobpUAAAAJ",
     },
     { name: "ORCID", url: "https://orcid.org/0009-0006-3561-045X" },
+    { name: "Glyphsmith", url: "https://glyphsmith.dev/" },
   ],
 };
 
