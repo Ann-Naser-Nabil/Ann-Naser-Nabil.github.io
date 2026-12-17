@@ -1,5 +1,5 @@
-import { Metadata } from 'next';
 import ExperienceList from '@/components/ExperienceList';
+import { breadcrumbs, fullTitle, graph, pageMeta, webPage, PERSON_ID } from '@/lib/seo';
 import SectionHeader from '@/components/SectionHeader';
 import {
   education,
@@ -9,13 +9,22 @@ import {
   skills,
 } from '@/data/profile';
 
-export const metadata: Metadata = {
-  title: 'Experience',
-};
+const TITLE = fullTitle('Experience & Skills');
+const DESCRIPTION =
+  "Ann Naser Nabil's research and professional experience, leadership, education and technical skills across AI, NLP, economics and backend engineering.";
+
+export const metadata = pageMeta({ title: TITLE, description: DESCRIPTION, path: '/experience/' });
+
+const ld = graph(
+  { ...webPage('/experience/', TITLE, DESCRIPTION, 'ProfilePage'), mainEntity: { '@id': PERSON_ID } },
+  breadcrumbs([['Experience', '/experience/']]),
+);
 
 export default function Page() {
   return (
-    <main className='mx-auto mb-24 mt-32 flex w-full max-w-4xl flex-col gap-14 px-6 md:px-8'>
+    <>
+      <script type='application/ld+json' dangerouslySetInnerHTML={{ __html: ld }} />
+      <main className='mx-auto mb-24 mt-32 flex w-full max-w-4xl flex-col gap-14 px-6 md:px-8'>
       <div>
         <p className='t-label'>Background</p>
         <h1 className='t-page mt-3'>Experience & Skills</h1>
@@ -79,5 +88,6 @@ export default function Page() {
         </div>
       </section>
     </main>
+    </>
   );
 }

@@ -5,6 +5,7 @@ import Header from '@/components/Header';
 import { ThemeProvider } from '@/components/ThemeProvider';
 import { FamilyFooter } from '@/components/Family';
 import { BASE } from '@/lib/family';
+import { SITE_URL, pageMeta } from '@/lib/seo';
 
 const fontClasses = {
   sans: 'font-sans',
@@ -12,24 +13,13 @@ const fontClasses = {
   mono: 'font-mono',
 }[fontStyle];
 
+// Every page sets its own title, description and canonical through pageMeta (lib/seo.ts); these are the fallbacks.
+// (no canonical here, so a page without its own, such as the 404, doesn't claim to be the home page)
+const fallback = pageMeta({ title: websiteInfo.title, path: '/' });
+delete fallback.alternates;
 export const metadata = {
-  metadataBase: new URL('https://ann-naser-nabil.github.io'),
-  title: websiteInfo.title,
-  description: websiteInfo.description,
-  openGraph: {
-    type: 'website',
-    url: 'https://ann-naser-nabil.github.io/',
-    siteName: websiteInfo.title,
-    title: websiteInfo.title,
-    description: websiteInfo.description,
-  },
-  twitter: {
-    card: 'summary',
-    site: '@ann_naser',
-    creator: '@ann_naser',
-    title: websiteInfo.title,
-    description: websiteInfo.description,
-  },
+  metadataBase: new URL(SITE_URL),
+  ...fallback,
 };
 
 export default function RootLayout({

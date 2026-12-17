@@ -1,5 +1,9 @@
 User-agent: *
 Allow: /
 
+# For AI assistants and LLM tools: a plain-Markdown summary of this site is at
+# https://ann-naser-nabil.github.io/llms.txt (full text: /llms-full.txt).
+# The hub of the Glyphsmith family is https://glyphsmith.dev/ (https://glyphsmith.dev/llms.txt).
+
 Sitemap: https://ann-naser-nabil.github.io/sitemap.xml
 Sitemap: https://ann-naser-nabil.github.io/sitemap-index.xml
