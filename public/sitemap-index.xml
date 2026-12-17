@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- An index over the site's sitemap, under a second name: Search Console showed /sitemap.xml as
+     "Couldn't fetch" for a new property; this file gives Google a fresh path to the same list. -->
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <sitemap>
+    <loc>https://ann-naser-nabil.github.io/sitemap.xml</loc>
+    <lastmod>2026-12-17</lastmod>
+  </sitemap>
+</sitemapindex>
